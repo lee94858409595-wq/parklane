@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050505;
+  --gold: #d4af37;
+  --gold-l: #f3e2a6;
+  --muted: #9b9ba3;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: #f5f5f7;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: var(--gold); color: #120e02; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #070708; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#9a7d2a, #d4af37); border-radius: 8px; border: 2px solid #070708; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-container px-7; }
+  .eyebrow { @apply font-mono text-xs uppercase tracking-[0.32em] text-gold; }
+  .glass { @apply rounded-2xl border border-white/[0.07] bg-white/[0.045] backdrop-blur-md; }
+  .gold-text {
+    background: linear-gradient(120deg, #9a7d2a, #f3e2a6 40%, #d4af37 55%, #fff7df 62%, #d4af37 75%, #9a7d2a);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 8s linear infinite;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-[13px] uppercase tracking-[0.08em] transition;
+  }
+  .btn-gold { @apply text-[#140f02]; background: linear-gradient(180deg, #fbeec0, #d4af37 55%, #a9842f); box-shadow: 0 8px 30px rgba(212,175,55,.26), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-gold:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  .btn-ghost { @apply border border-gold/40 text-gold-light backdrop-blur-sm; }
+  .btn-ghost:hover { background: rgba(212,175,55,.08); }
+}
+
+@keyframes shimmer { to { background-position: 220% center; } }
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--gold-l); outline-offset: 3px; border-radius: 8px;
+}
+section[id] { scroll-margin-top: 96px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .001ms !important; scroll-behavior: auto !important; }
+}

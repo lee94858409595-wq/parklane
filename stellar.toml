@@ -1,0 +1,42 @@
+# ParkLane Token (PARKLANE) — SEP-0001 stellar.toml
+# Host at: https://parklanetoken.io/.well-known/stellar.toml  (HTTPS + CORS: Access-Control-Allow-Origin: *)
+# ILLUSTRATIVE — replace every GXXXX… placeholder with real Stellar public keys before production.
+
+VERSION = "2.0.0"
+NETWORK_PASSPHRASE = "Public Global Stellar Network ; September 2015"
+HORIZON_URL = "https://horizon.stellar.org"
+
+ACCOUNTS = [
+  "GXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXISSUER",
+  "GXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXDISTRIBUTOR"
+]
+SIGNING_KEY = "GXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXSIGNING"
+
+[DOCUMENTATION]
+ORG_NAME = "ParkLane Token"
+ORG_DBA = "ParkLane"
+ORG_URL = "https://parklanetoken.io"
+ORG_LOGO = "https://parklanetoken.io/assets/parklane-coin.png"
+ORG_DESCRIPTION = "Premium blockchain ecosystem on Stellar, inspired by modern architecture, connected communities, and the future of smart cities."
+ORG_OFFICIAL_EMAIL = "hello@parklanetoken.io"
+ORG_SUPPORT_EMAIL = "support@parklanetoken.io"
+ORG_TWITTER = "parklanetoken"
+ORG_GITHUB = "parklanetoken"
+
+[[PRINCIPALS]]
+name = "ParkLane Core Team"
+email = "team@parklanetoken.io"
+twitter = "parklanetoken"
+
+[[CURRENCIES]]
+code = "PARKLANE"
+issuer = "GXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXISSUER"
+display_decimals = 7
+name = "ParkLane Token"
+desc = "Core asset of the ParkLane ecosystem. Premium blockchain project inspired by luxury architecture."
+conditions = "Fixed maximum supply of 1,000,000 PARKLANE."
+image = "https://parklanetoken.io/assets/parklane-coin.png"
+fixed_number = 1000000
+is_asset_anchored = false
+anchor_asset_type = "other"
+status = "test"

@@ -1,0 +1,16 @@
+{
+  "name": "parklane-mint",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Issue the PARKLANE asset on Stellar (testnet first, then mainnet).",
+  "scripts": {
+    "keys": "node generate-keys.js",
+    "issue": "node issue-token.js",
+    "lock": "node lock-supply.js"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.0.0",
+    "dotenv": "^16.4.5"
+  }
+}
